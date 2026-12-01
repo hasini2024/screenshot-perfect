@@ -282,7 +282,12 @@ export function findService(text: string): ServiceId | undefined {
   if (/pension|पेंशन|పెన్షన్/.test(s)) return "pension";
   if (/kisan|farmer|किसान|రైతు|కిసాన్/.test(s)) return "kisan";
   if (/ration|राशन|రేషన్/.test(s)) return "ration";
-  if (/document|aadhaar|certificate|दस्तावेज़|पత్ర|ఆధార్/.test(s)) return "documents";
+  if (
+    /document|aadhaar|certificate|income|caste|residence|domicile|birth|death|दस्तावेज़|प्रमाण पत्र|आय|जाति|निवास|जन्म|मृत्यु|పత్ర|ధృవీకరణ|ఆదాయ|కుల|నివాస|జనన|మరణ|ఆధార్/.test(
+      s,
+    )
+  )
+    return "documents";
   return undefined;
 }
 export type Stage = "service" | "state" | "need" | "complete";
