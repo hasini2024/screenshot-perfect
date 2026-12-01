@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,12 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Application architecture
+
+- Keep language and accessibility preferences in a shared React provider around the root Outlet so navigation preserves choices.
+- Keep demo conversation transitions in a pure browser-safe module; no government data or server integration is used by this demonstration.
+- Use browser speech recognition and speech synthesis only in event handlers or effects, with a working text alternative, to preserve SSR compatibility.
+- Define visual roles in the global CSS design system and use existing Button controls for interactions to keep the interface consistent.
